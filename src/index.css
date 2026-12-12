@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+/* Tüm arayüz renkleri*/
+@theme {
+  --color-deep: #082a36;    /* en koyu zemin */
+  --color-forest: #0f4454;  /* ana zemin / metin */
+  --color-teal: #1d6275;    /* gradyan açık ucu */
+  --color-sand: #cab5a7;    /* kartlar */
+  --color-cream: #e8ddd3;   /* kart açık ucu, alan zemini */
+  --color-accent: #b84a2e;  /* terracotta */
+}
