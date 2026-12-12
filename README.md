@@ -78,4 +78,4 @@ npm run dev
 npm run build     
 ```
 
-Netlify linki: 
+Netlify linki: https://planner-web-prih.netlify.app/
