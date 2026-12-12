@@ -1,6 +1,6 @@
 # Hayat Planlayıcı
 
-Web Geliştirme – JavaScript Proje Yönergesi kapsamında hazırlanmış, **React.js** ve **Tailwind CSS** ile geliştirilmiş bir yaşam planlayıcı (TODO) uygulaması: uçak bileti almak, bouldering kursuna üye olmak, yılbaşı hediyesini paketletmek gibi unutmak istemediğin günlük hayat planlarını takip eder. Veriler tarayıcının **LocalStorage**'ında saklanır; sayfa yenilense de kaybolmaz.
+Web Geliştirme – JavaScript Proje Yönergesi kapsamında hazırlanmış, **React.js** ve **Tailwind CSS** ile geliştirilmiş bir yaşam planlayıcı uygulaması.
 
 ![Ekran görüntüsü](screenshots/ana-sayfa.png)
 
@@ -74,31 +74,8 @@ src/
 
 ```bash
 npm install
-npm run dev       # http://localhost:5173
-npm run build     # dist/ klasörüne üretim çıktısı
+npm run dev       
+npm run build     
 ```
 
-## GitHub'a yükleme
-
-```bash
-git init
-git add .
-git commit -m "İlk sürüm: React + Tailwind görev yöneticisi"
-git branch -M main
-git remote add origin https://github.com/KULLANICI_ADIN/hayat-planlayici.git
-git push -u origin main
-```
-
-GitHub'da repoyu oluştururken **Public** seçmeyi unutma.
-
-## Netlify ile yayına alma
-
-1. [app.netlify.com](https://app.netlify.com) → **Add new site → Import an existing project → GitHub**
-2. Bu repoyu seç. Ayarlar `netlify.toml` dosyasından otomatik okunur:
-   - Build command: `npm run build`
-   - Publish directory: `dist`
-3. **Deploy** → verilen `*.netlify.app` linkini teslim formunda paylaş.
-
-## Canlı demo
-
-Netlify linki: _buraya eklenecek_
+Netlify linki: 
