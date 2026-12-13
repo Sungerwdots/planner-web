@@ -1,68 +1,68 @@
-# Hayat Planlayıcı
+# Life Planner
 
-Web Geliştirme – JavaScript Proje Yönergesi kapsamında hazırlanmış, **React.js** ve **Tailwind CSS** ile geliştirilmiş bir yaşam planlayıcı uygulaması.
+A life planner application built with **React.js** and **Tailwind CSS**, prepared as part of the Web Development – JavaScript Project Guidelines.
 
-![Ekran görüntüsü](screenshots/ana-sayfa.png)
+![Screenshot](screenshots/ana-sayfa.png)
 
-## Özellikler (CRUD)
+## Features (CRUD)
 
-| İşlem | Nasıl? |
+| Operation | How? |
 |---|---|
-| **Ekle** | Formdan başlık, not, kategori, son tarih ve öncelik girip "+ Ekle" |
-| **Listele** | Yapılacak / Tamamlanan filtresi, kategori filtresi, arama; son tarihe göre sıralı |
-| **Güncelle** | Kalem simgesi ile düzenleme, daire ile tamamlandı işaretleme |
-| **Sil** | Çöp kutusu simgesi (onaylı) ve "Tamamlananları sil" |
+| **Create** | Enter a title, note, category, due date and priority in the form, then click "+ Add" |
+| **Read** | To Do / Completed filter, category filter and search; sorted by due date |
+| **Update** | Edit with the pencil icon, mark as completed with the circle |
+| **Delete** | Trash can icon (with confirmation) and "Delete completed" |
 
-Ek olarak: kategoriler (Seyahat, Spor, Hediye, Sağlık, Sosyal, Ev & Yaşam), "X gün kaldı / gecikti" uyarısı, ilk açılışta örnek planlar, öncelik etiketleri, istatistik kartları ve ilerleme çubuğu, mobil uyumlu tasarım.
+Also included: categories (Travel, Sports, Gifts, Health, Social, Home & Living), "X days left / overdue" warnings, sample plans on first launch, priority labels, statistics cards, a progress bar and a mobile-friendly design.
 
-## Aciliyet vurgusu
+## Priorities
 
-Kalan gün bilgisi her kartta vurgulanmaz; yalnızca planın **önceliğine göre belirlenen eşik** içine girince büyük bir sayaç rozetine dönüşür. Tarih yaklaştıkça vurgu artar:
+The remaining time is not highlighted on every card. It turns into a large countdown badge only when the plan falls within the **threshold set by its priority**. The emphasis increases as the date approaches:
 
-| Öncelik | Vurgu başlar | 
+| Priority | Highlighting starts |
 |---|---|
-| Yüksek | 21 gün kala |
-| Orta | 10 gün kala |
-| Düşük | 4 gün kala |
+| High | 21 days before |
+| Medium | 10 days before |
+| Low | 4 days before |
 
-Süre azaldıkça rozet önce çerçeveli (hafif), sonra dolu terracotta (güçlü), son aşamada kalın şeritli ve halkalı (kritik) görünür; son gün ve geciken planlar her zaman kritik seviyededir. Eşiğin dışındaki planlarda sadece sönük bir "X gün kaldı" metni görünür. Eşikler `src/interfaces/Task.js` içindeki `URGENCY_THRESHOLD_DAYS` ile değiştirilebilir.
+As time runs out, the badge first appears outlined (subtle), then filled with terracotta (strong), and finally with thick stripes and a ring (critical). Plans on their last day and overdue plans are always at the critical level. Plans outside the threshold show only a muted "X days left" text. The thresholds can be changed via `URGENCY_THRESHOLD_DAYS` in `src/interfaces/Task.js`.
 
-## Renkler
+## Colors
 
-Arayüz yalnızca 6 renk kullanır; zemin ve kartlarda bu renkler arasında yumuşak gradyan geçişleri vardır:
+The interface uses only 6 colors, with soft gradient transitions between them on the background and cards:
 
-| Renk | Kod | Kullanım |
+| Color | Code | Usage |
 |---|---|---|
-| Deep | `#082a36` | Sayfa zemini (koyu uç) |
-| Forest | `#0f4454` | Sayfa zemini (orta), kart metni |
-| Teal | `#1d6275` | Sayfa zemini (açık uç), butonlar |
-| Sand | `#cab5a7` | Kartlar (koyu uç) |
-| Cream | `#e8ddd3` | Kartlar (açık uç), form alanları |
-| Accent | `#b84a2e` | Aciliyet rozetleri ve yüksek öncelik |
+| Deep | `#082a36` | Page background (dark end) |
+| Forest | `#0f4454` | Page background (middle), card text |
+| Teal | `#1d6275` | Page background (light end), buttons |
+| Sand | `#cab5a7` | Cards (dark end) |
+| Cream | `#e8ddd3` | Cards (light end), form fields |
+| Accent | `#b84a2e` | Urgency badges and high priority |
 
-Renkler `src/index.css` içinde tanımlıdır.
+The colors are defined in `src/index.css`.
 
-## Kullanılan teknolojiler
+## Technologies Used
 
 - React 18
 - Vite 6
 - Tailwind CSS 4
 - LocalStorage
 
-## Klasör yapısı
+## Folder Structure
 
 ```
 src/
-├── components/      # Tekrar kullanılabilir arayüz bileşenleri
+├── components/      # Reusable UI components
 │   ├── Header.jsx
-│   ├── TaskForm.jsx     → Ekle
-│   ├── TaskList.jsx     → Listele
-│   ├── TaskItem.jsx     → Güncelle / Sil
+│   ├── TaskForm.jsx     → Create
+│   ├── TaskList.jsx     → Read
+│   ├── TaskItem.jsx     → Update / Delete
 │   └── FilterBar.jsx
 ├── pages/
-│   └── HomePage.jsx     # Ana sayfa, CRUD fonksiyonları burada
+│   └── HomePage.jsx     # Home page, CRUD functions live here
 ├── interfaces/
-│   └── Task.js          # Görev veri modeli (JSDoc typedef) ve sabitler
+│   └── Task.js          # Task data model (JSDoc typedef) and constants
 ├── hooks/
 │   └── useLocalStorage.js
 ├── App.jsx
@@ -70,7 +70,7 @@ src/
 └── index.css
 ```
 
-## Kurulum ve çalıştırma
+## Installation and Running
 
 ```bash
 npm install
@@ -78,4 +78,4 @@ npm run dev
 npm run build     
 ```
 
-Netlify linki: https://planner-web-prih.netlify.app/
+Netlify link: https://planner-web-prih.netlify.app/
